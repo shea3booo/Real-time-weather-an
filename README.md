@@ -127,3 +127,121 @@ bash scripts/run_producer.sh
 | | Dashboard / Docs / Testing |
 
 > Every member must understand and be able to explain their code in the discussion.
+# Real-Time Weather & Air Quality Analytics
+
+A Big Data project for collecting, processing, and analyzing weather and air quality data using **Kafka, Apache NiFi, Apache Spark, and PostgreSQL**.
+
+---
+
+## 1. Team Roles & Responsibilities
+
+| Member | Role | Responsibility |
+|:---|:---|:---|
+| Ahmed Shaaban | Team Leader & Integration | Supervise, review, and integrate all components. |
+| Abdullah | Kafka | Manage Kafka topics and message streaming. |
+| Sajed | NiFi & ETL | Clean, validate, and transform data. |
+| Osama | Spark & Analytics | Process streaming data and perform analytics. |
+| Abdelhamid | Database | Design PostgreSQL tables and store results. |
+| Arwa | Data Preparation & Quality | Prepare datasets and validate data quality. |
+| Lydia | Python Producer & Testing | Build the producer and test data ingestion. |
+
+**All Members:** Collaborate on integration, testing, and documentation throughout the project.
+
+---
+
+## 2. System Architecture
+
+The project follows an end-to-end Big Data pipeline:
+
+```text
+                 Dataset (CSV)
+                       |
+                       v
+              Python Data Producer
+                  (Arwa & Lydia)
+                       |
+                       v
+               Kafka: weather_raw
+                   (Abdullah)
+                       |
+                       v
+                 Apache NiFi
+                    (Sajed)
+                  ETL Process
+                       |
+                       v
+              Kafka: weather_clean
+                   (Abdullah)
+                       |
+                       v
+       Apache Spark Structured Streaming
+                    (Osama)
+                 Data Analytics
+                       |
+                       v
+                  PostgreSQL
+                 (Abdelhamid)
+                       |
+                       v
+              Dashboard (Optional)
+
+
+        Ahmed: Overall Supervision,
+             Review & Integration
+```
+
+### Data Flow
+
+1. **Dataset:** Provides the initial weather and air quality data.
+2. **Python Producer:** Reads the dataset and publishes records to Kafka.
+3. **Kafka (weather_raw):** Receives and stores raw messages.
+4. **Apache NiFi:** Performs data cleaning, validation, and transformation.
+5. **Kafka (weather_clean):** Receives the processed messages.
+6. **Apache Spark:** Processes streaming data and performs analytics.
+7. **PostgreSQL:** Stores the analytical results.
+8. **Dashboard (Optional):** Visualizes the processed results.
+
+---
+
+## 3. Project Workflow & Timeline
+
+| Phase | Task | Responsible |
+|:---:|---|---|
+| 1 | Dataset Selection & Preparation | Arwa & Lydia |
+| 2 | Kafka Setup & Topic Creation | Abdullah |
+| 3 | Python Producer & Data Ingestion | Lydia & Arwa |
+| 4 | Data Cleaning & Transformation (NiFi) | Sajed |
+| 5 | Real-Time Processing & Analytics (Spark) | Osama |
+| 6 | Database Design & Storage | Abdelhamid |
+| 7 | Full Pipeline Integration & Testing | Ahmed + All Members |
+| 8 | Documentation & Optional Dashboard | All Members |
+
+---
+
+## 4. Execution Order
+
+The components will be started in the following order:
+
+1. Start PostgreSQL.
+2. Start Kafka.
+3. Start Apache NiFi.
+4. Start Spark Structured Streaming.
+5. Start the Python Producer.
+
+Each phase will be tested before moving to the next phase.
+
+---
+
+## 5. Team Collaboration
+
+- Each member is responsible for their assigned component.
+- All members participate in integration and testing.
+- Code reviews are performed throughout development.
+- Team members share knowledge and understand the complete architecture.
+- All changes are managed through GitHub branches and Pull Requests.
+
+---
+
+## Project Goal
+
+Build a complete Big Data pipeline that collects, cleans, processes, analyzes, and stores weather and air quality data using **Apache Kafka, Apache NiFi, Apache Spark, and PostgreSQL**.
