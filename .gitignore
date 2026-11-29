@@ -8,3 +8,6 @@ venv/
 *.log
 spark-warehouse/
 checkpoint/
+
+# Dataset files
+data/raw_data/*

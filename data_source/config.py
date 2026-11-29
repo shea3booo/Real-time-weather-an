@@ -1,9 +1,17 @@
 """Settings for the producer. All values come from the .env file."""
 
-# TODO: load .env (python-dotenv), then read each value with os.getenv
+import os
+from dotenv import load_dotenv
 
-DATASET_PATH = None             # DATASET_PATH
-SEND_INTERVAL = None            # SEND_INTERVAL (seconds between messages)
+load_dotenv()
 
-KAFKA_BOOTSTRAP_SERVERS = None  # KAFKA_BOOTSTRAP_SERVERS
-RAW_TOPIC = None                # RAW_TOPIC (weather_raw)
+DATASET_PATH = os.getenv(
+    "DATASET_PATH",
+    r"D:\weather-analytics-dataset\data\raw_data\GlobalWeatherRepository-selected-columns.csv"
+)
+
+SEND_INTERVAL = float(os.getenv("SEND_INTERVAL", "1"))
+
+KAFKA_BOOTSTRAP_SERVERS = os.getenv("KAFKA_BOOTSTRAP_SERVERS", "localhost:9092")
+
+RAW_TOPIC = os.getenv("RAW_TOPIC", "weather_raw")

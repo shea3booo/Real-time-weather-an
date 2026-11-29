@@ -1,16 +1,24 @@
 """Step 1: read the CSV dataset and publish it row by row to Kafka (weather_raw)."""
+from os import path
 
+import pandas as pd
 import config
+from pathlib import Path
 
 
 def load_dataset(path: str):
-    """Read the CSV file.
+    """Read the CSV file in chunks and yield records one by one."""
 
-    Input : path to the CSV
-    Output: a pandas DataFrame (or an iterator over rows)
-    Must  : fail with a clear message if the file does not exist
-    """
-    pass
+    file_path = Path(path)
+    if not file_path.is_file():
+        raise FileNotFoundError(f'{file_path} is not a file')
+
+    def row_iterator():
+        for chunk in pd.read_csv(file_path, chunksize=1000):
+            for row in chunk.to_dict(orient='records'):
+                yield row
+    return row_iterator()
+
 
 
 def row_to_message(row) -> dict:
