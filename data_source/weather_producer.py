@@ -1,9 +1,12 @@
 """Step 1: read the CSV dataset and publish it row by row to Kafka (weather_raw)."""
-from os import path
-
+import math
+from datetime import datetime, timezone
 import pandas as pd
 import config
 from pathlib import Path
+from kafka import KafkaProducer
+import json
+import time
 
 
 def load_dataset(path: str):
@@ -22,29 +25,47 @@ def load_dataset(path: str):
 
 
 def row_to_message(row) -> dict:
-    """Convert one CSV row into the JSON-serializable message dict.
 
-    Must: follow the structure defined in docs/data-flow.md
-    Must: handle missing values (NaN -> None)
-    Decide: keep the original timestamp or replace it with the current time
-    """
-    pass
+    message = row.copy()
+
+    for key,value in message.items():
+        if  isinstance(value, float) and math.isnan(value)  :
+            message[key] = None
+
+    timestamp = datetime.now(timezone.utc).isoformat()
+
+    message["event_timestamp"] = timestamp
+    message["ingestion_timestamp"] = timestamp
+
+
+    return message
+
 
 
 def create_producer():
-    """Create and return a KafkaProducer.
+    producer = KafkaProducer(bootstrap_servers=config.KAFKA_BOOTSTRAP_SERVERS,
+                             value_serializer=lambda v: json.dumps(v).encode('utf-8')
+                             )
+    return producer
 
-    Must: serialize values as JSON (utf-8), use config.KAFKA_BOOTSTRAP_SERVERS
-    """
-    pass
 
 
 def send_to_kafka(producer, message: dict) -> None:
-    """Publish one message to config.RAW_TOPIC (use the city as the key if available)."""
-    pass
+    producer.send(config.RAW_TOPIC,
+                  key = message['location_name'].encode('utf-8'),
+                  value=message
+    )
+
 
 
 def stream_dataset(producer, rows) -> None:
+    for row in rows:
+        message = row_to_message(row)
+        send_to_kafka(producer, message)
+        time.sleep(config.SEND_INTERVAL)
+
+
+
     """Loop over the rows: row_to_message -> send_to_kafka -> sleep(config.SEND_INTERVAL).
 
     Must: log progress (e.g. every 100 rows)
@@ -54,8 +75,14 @@ def stream_dataset(producer, rows) -> None:
 
 
 def main() -> None:
-    """Entry point: load the dataset, create the producer, stream the rows, flush and close."""
-    pass
+    producer = create_producer()
+    try:
+        rows = load_dataset(config.DATASET_PATH)
+        stream_dataset(producer, rows)
+
+    finally:
+        producer.close()
+
 
 
 if __name__ == "__main__":
