@@ -11,3 +11,4 @@ checkpoint/
 
 # Dataset files
 data/raw_data/*
+GlobalWeatherRepository-selected-columns.zip

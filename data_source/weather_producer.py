@@ -50,28 +50,41 @@ def create_producer():
 
 
 
-def send_to_kafka(producer, message: dict) -> None:
-    producer.send(config.RAW_TOPIC,
-                  key = message['location_name'].encode('utf-8'),
-                  value=message
+def send_to_kafka(producer, message: dict):
+    return producer.send(
+        config.RAW_TOPIC,
+        key=message['location_name'].encode('utf-8'),
+        value=message
     )
 
 
 
 def stream_dataset(producer, rows) -> None:
+    sent_count = 0
+    error_count = 0
+
     for row in rows:
-        message = row_to_message(row)
-        send_to_kafka(producer, message)
+        try:
+            message = row_to_message(row)
+            send_to_kafka(producer, message).get(timeout=10)
+
+            sent_count += 1
+
+            if sent_count % 100 == 0:
+                print(f"Sent {sent_count} records to Kafka")
+
+        except Exception as e:
+            error_count += 1
+            print(f"Error processing row: {e}")
+
         time.sleep(config.SEND_INTERVAL)
 
+    producer.flush()
 
+    print(f"Streaming finished!")
+    print(f"Successfully sent: {sent_count}")
+    print(f"Failed records: {error_count}")
 
-    """Loop over the rows: row_to_message -> send_to_kafka -> sleep(config.SEND_INTERVAL).
-
-    Must: log progress (e.g. every 100 rows)
-    Must: one bad row must not stop the stream (catch + log)
-    """
-    pass
 
 
 def main() -> None:
