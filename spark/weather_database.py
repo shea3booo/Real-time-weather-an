@@ -7,7 +7,13 @@ def write_to_postgres(jdbc_url, db_properties, table_name):
     def save_batch(batch_df, batch_id):
 
         if batch_df.isEmpty():
+            print(f"Batch {batch_id} is empty. Skipping.")
             return
+
+        print(
+            f"Writing batch {batch_id} "
+            f"to PostgreSQL table: {table_name}"
+        )
 
         (
             batch_df.write
@@ -19,6 +25,11 @@ def write_to_postgres(jdbc_url, db_properties, table_name):
             .option("driver", "org.postgresql.Driver")
             .mode("append")
             .save()
+        )
+
+        print(
+            f"Batch {batch_id} successfully written "
+            f"to {table_name}"
         )
 
     return save_batch

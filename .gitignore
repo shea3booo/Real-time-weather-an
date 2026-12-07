@@ -12,3 +12,8 @@ checkpoint/
 # Dataset files
 data/raw_data/*
 GlobalWeatherRepository-selected-columns.zip
+
+# Local environment secrets
+.env
+# Spark streaming checkpoints
+checkpoints/

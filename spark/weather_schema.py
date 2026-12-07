@@ -1,4 +1,3 @@
-
 from pyspark.sql.types import (
     StructType,
     StructField,
@@ -32,14 +31,16 @@ weather_schema = StructType([
     StructField("uv_index", DoubleType(), True),
     StructField("gust_mph", DoubleType(), True),
 
-    StructField("air_quality_Carbon_Monoxide", DoubleType(), True),
-    StructField("air_quality_Ozone", DoubleType(), True),
-    StructField("air_quality_Nitrogen_dioxide", DoubleType(), True),
-    StructField("air_quality_Sulphur_dioxide", DoubleType(), True),
-    StructField("air_quality_PM2.5", DoubleType(), True),
-    StructField("air_quality_PM10", DoubleType(), True),
+    StructField("air_quality_carbon_monoxide", DoubleType(), True),
+    StructField("air_quality_ozone", DoubleType(), True),
+    StructField("air_quality_nitrogen_dioxide", DoubleType(), True),
+    StructField("air_quality_sulphur_dioxide", DoubleType(), True),
+    StructField("air_quality_pm25", DoubleType(), True),
+    StructField("air_quality_pm10", DoubleType(), True),
 
-    StructField("air_quality_us-epa-index", IntegerType(), True),
-    StructField("air_quality_gb-defra-index", IntegerType(), True)
+    StructField("air_quality_us_epa_index", IntegerType(), True),
+    StructField("air_quality_gb_defra_index", IntegerType(), True),
+
+    StructField("event_timestamp", StringType(), True),
+    StructField("ingestion_timestamp", StringType(), True)
 ])
-

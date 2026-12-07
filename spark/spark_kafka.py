@@ -2,7 +2,7 @@
 from pyspark.sql.functions import (
     from_json,
     col,
-    current_timestamp
+    to_timestamp
 )
 
 from pyspark.sql.types import StructField, StringType
@@ -56,7 +56,7 @@ def read_weather_from_kafka(spark):
         .drop("_corrupt_record")
         .withColumn(
             "ingestion_time",
-            current_timestamp()
+            to_timestamp(col("ingestion_timestamp"))
         )
     )
 
